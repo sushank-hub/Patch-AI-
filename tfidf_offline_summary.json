@@ -1,0 +1,17 @@
+{
+  "embedding": "tfidf",
+  "llm_requested": false,
+  "cases": 15,
+  "distinct_fixtures": 10,
+  "repairable_cases": 12,
+  "first_candidate_success_rate": 0.8333,
+  "iterative_verified_repair_rate": 1,
+  "correct_final_disposition": 1,
+  "exact_reviewed_patch_agreement": 1,
+  "dense_target_recall_at_5": 1,
+  "hybrid_target_recall_at_5": 1,
+  "candidate_attempts": 15,
+  "rejected_attempts": 3,
+  "mean_runtime_seconds": 0.2853,
+  "limitations": "Synthetic toy fixtures, reviewed patch cards and authored tests. Passing these tests does not prove correctness on arbitrary repositories; no generated code execution, no live model evaluation, no production modifications. Source/target labels are benchmark expectations, not evidence of semantic LLM accuracy."
+}

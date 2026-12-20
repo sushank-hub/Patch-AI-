@@ -1,0 +1,7 @@
+--- a/subject.py
++++ b/subject.py
+@@ -1,3 +1,3 @@
+ def paginate(items, page, size):
+-    start = page * size
++    start = (page - 1) * size
+     return items[start:start + size]

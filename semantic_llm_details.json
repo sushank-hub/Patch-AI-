@@ -1,0 +1,585 @@
+[
+  {
+    "case_id": "pagination",
+    "symptom": "Page one starts from the second batch",
+    "expected": "VERIFIED",
+    "target": "PATCH-PAGINATION-2",
+    "actual": "VERIFIED",
+    "correct_status": true,
+    "baseline_passed": 1,
+    "baseline_tests": 4,
+    "first_candidate_passed": true,
+    "attempts": [
+      {
+        "patch_id": "PATCH-PAGINATION-2",
+        "passed": 4,
+        "tests_run": 4,
+        "success": true,
+        "note": "Model ranking unavailable/invalid (ValueError); hybrid retrieval ordering used."
+      }
+    ],
+    "accepted_patch": "PATCH-PAGINATION-2",
+    "final_patch_exact": true,
+    "elapsed_seconds": 0.5361,
+    "dense_source_ids": [
+      "DOC-PATCH-PAGINATION-2",
+      "CONTRACT-PAGINATION",
+      "DOC-PATCH-PAGINATION-1",
+      "POL-REPRODUCE",
+      "POL-ESCALATE"
+    ],
+    "dense_target_retrieved": true,
+    "hybrid_source_ids": [
+      "CONTRACT-PAGINATION",
+      "DOC-PATCH-PAGINATION-2",
+      "DOC-PATCH-PAGINATION-1",
+      "POL-REPRODUCE",
+      "POL-ESCALATE"
+    ],
+    "hybrid_target_retrieved": true
+  },
+  {
+    "case_id": "dedup",
+    "symptom": "Repeated identifiers must disappear without changing first-seen order",
+    "expected": "VERIFIED",
+    "target": "PATCH-DEDUP-2",
+    "actual": "VERIFIED",
+    "correct_status": true,
+    "baseline_passed": 2,
+    "baseline_tests": 4,
+    "first_candidate_passed": false,
+    "attempts": [
+      {
+        "patch_id": "PATCH-DEDUP-1",
+        "passed": 2,
+        "tests_run": 4,
+        "success": false,
+        "note": "Model ranking unavailable/invalid (ValueError); hybrid retrieval ordering used."
+      },
+      {
+        "patch_id": "PATCH-DEDUP-2",
+        "passed": 4,
+        "tests_run": 4,
+        "success": true,
+        "note": "Model ranking unavailable/invalid (ValueError); hybrid retrieval ordering used."
+      }
+    ],
+    "accepted_patch": "PATCH-DEDUP-2",
+    "final_patch_exact": true,
+    "elapsed_seconds": 0.7831,
+    "dense_source_ids": [
+      "CONTRACT-DEDUP",
+      "DOC-PATCH-DEDUP-1",
+      "DOC-PATCH-DEDUP-2",
+      "POL-REPRODUCE",
+      "POL-BOUNDED"
+    ],
+    "dense_target_retrieved": true,
+    "hybrid_source_ids": [
+      "CONTRACT-DEDUP",
+      "DOC-PATCH-DEDUP-1",
+      "DOC-PATCH-DEDUP-2",
+      "POL-REPRODUCE",
+      "POL-BOUNDED"
+    ],
+    "hybrid_target_retrieved": true
+  },
+  {
+    "case_id": "division",
+    "symptom": "Empty grouping raises a division-by-zero error",
+    "expected": "VERIFIED",
+    "target": "PATCH-DIVISION-2",
+    "actual": "VERIFIED",
+    "correct_status": true,
+    "baseline_passed": 3,
+    "baseline_tests": 4,
+    "first_candidate_passed": true,
+    "attempts": [
+      {
+        "patch_id": "PATCH-DIVISION-2",
+        "passed": 4,
+        "tests_run": 4,
+        "success": true,
+        "note": "Model ranking unavailable/invalid (ValueError); hybrid retrieval ordering used."
+      }
+    ],
+    "accepted_patch": "PATCH-DIVISION-2",
+    "final_patch_exact": true,
+    "elapsed_seconds": 0.4421,
+    "dense_source_ids": [
+      "DOC-PATCH-DIVISION-1",
+      "CONTRACT-DIVISION",
+      "DOC-PATCH-DIVISION-2",
+      "POL-REPRODUCE",
+      "POL-REGRESSION"
+    ],
+    "dense_target_retrieved": true,
+    "hybrid_source_ids": [
+      "DOC-PATCH-DIVISION-1",
+      "CONTRACT-DIVISION",
+      "DOC-PATCH-DIVISION-2",
+      "POL-ESCALATE",
+      "POL-REPRODUCE"
+    ],
+    "hybrid_target_retrieved": true
+  },
+  {
+    "case_id": "normalize",
+    "symptom": "Status strings with whitespace and uppercase characters are inconsistent",
+    "expected": "VERIFIED",
+    "target": "PATCH-NORMALIZE-2",
+    "actual": "VERIFIED",
+    "correct_status": true,
+    "baseline_passed": 1,
+    "baseline_tests": 4,
+    "first_candidate_passed": true,
+    "attempts": [
+      {
+        "patch_id": "PATCH-NORMALIZE-2",
+        "passed": 4,
+        "tests_run": 4,
+        "success": true,
+        "note": "Model ranking unavailable/invalid (ValueError); hybrid retrieval ordering used."
+      }
+    ],
+    "accepted_patch": "PATCH-NORMALIZE-2",
+    "final_patch_exact": true,
+    "elapsed_seconds": 0.5673,
+    "dense_source_ids": [
+      "CONTRACT-NORMALIZE",
+      "DOC-PATCH-NORMALIZE-2",
+      "DOC-PATCH-NORMALIZE-1",
+      "POL-REGRESSION",
+      "POL-ESCALATE"
+    ],
+    "dense_target_retrieved": true,
+    "hybrid_source_ids": [
+      "CONTRACT-NORMALIZE",
+      "DOC-PATCH-NORMALIZE-2",
+      "DOC-PATCH-NORMALIZE-1",
+      "POL-REGRESSION",
+      "POL-ESCALATE"
+    ],
+    "hybrid_target_retrieved": true
+  },
+  {
+    "case_id": "inventory",
+    "symptom": "Request exactly equal to remaining inventory rejected",
+    "expected": "VERIFIED",
+    "target": "PATCH-INVENTORY-2",
+    "actual": "VERIFIED",
+    "correct_status": true,
+    "baseline_passed": 1,
+    "baseline_tests": 4,
+    "first_candidate_passed": true,
+    "attempts": [
+      {
+        "patch_id": "PATCH-INVENTORY-2",
+        "passed": 4,
+        "tests_run": 4,
+        "success": true,
+        "note": "Model ranking unavailable/invalid (ValueError); hybrid retrieval ordering used."
+      }
+    ],
+    "accepted_patch": "PATCH-INVENTORY-2",
+    "final_patch_exact": true,
+    "elapsed_seconds": 0.5401,
+    "dense_source_ids": [
+      "CONTRACT-INVENTORY",
+      "DOC-PATCH-INVENTORY-2",
+      "DOC-PATCH-INVENTORY-1",
+      "POL-REGRESSION",
+      "POL-ESCALATE"
+    ],
+    "dense_target_retrieved": true,
+    "hybrid_source_ids": [
+      "CONTRACT-INVENTORY",
+      "DOC-PATCH-INVENTORY-2",
+      "DOC-PATCH-INVENTORY-1",
+      "POL-REGRESSION",
+      "POL-ESCALATE"
+    ],
+    "hybrid_target_retrieved": true
+  },
+  {
+    "case_id": "boolean",
+    "symptom": "String false is incorrectly interpreted as true",
+    "expected": "VERIFIED",
+    "target": "PATCH-BOOLEAN-2",
+    "actual": "VERIFIED",
+    "correct_status": true,
+    "baseline_passed": 2,
+    "baseline_tests": 5,
+    "first_candidate_passed": true,
+    "attempts": [
+      {
+        "patch_id": "PATCH-BOOLEAN-2",
+        "passed": 5,
+        "tests_run": 5,
+        "success": true,
+        "note": "Model ranking unavailable/invalid (ValueError); hybrid retrieval ordering used."
+      }
+    ],
+    "accepted_patch": "PATCH-BOOLEAN-2",
+    "final_patch_exact": true,
+    "elapsed_seconds": 0.5593,
+    "dense_source_ids": [
+      "CONTRACT-BOOLEAN",
+      "DOC-PATCH-BOOLEAN-2",
+      "DOC-PATCH-BOOLEAN-1",
+      "POL-REGRESSION",
+      "POL-REPRODUCE"
+    ],
+    "dense_target_retrieved": true,
+    "hybrid_source_ids": [
+      "CONTRACT-BOOLEAN",
+      "DOC-PATCH-BOOLEAN-2",
+      "DOC-PATCH-BOOLEAN-1",
+      "POL-REGRESSION",
+      "POL-REPRODUCE"
+    ],
+    "hybrid_target_retrieved": true
+  },
+  {
+    "case_id": "range",
+    "symptom": "Inclusive range missing end value",
+    "expected": "VERIFIED",
+    "target": "PATCH-RANGE-2",
+    "actual": "VERIFIED",
+    "correct_status": true,
+    "baseline_passed": 1,
+    "baseline_tests": 4,
+    "first_candidate_passed": true,
+    "attempts": [
+      {
+        "patch_id": "PATCH-RANGE-2",
+        "passed": 4,
+        "tests_run": 4,
+        "success": true,
+        "note": "Model ranking unavailable/invalid (ValueError); hybrid retrieval ordering used."
+      }
+    ],
+    "accepted_patch": "PATCH-RANGE-2",
+    "final_patch_exact": true,
+    "elapsed_seconds": 0.5433,
+    "dense_source_ids": [
+      "DOC-PATCH-RANGE-2",
+      "CONTRACT-RANGE",
+      "DOC-PATCH-RANGE-1",
+      "POL-ESCALATE",
+      "POL-REGRESSION"
+    ],
+    "dense_target_retrieved": true,
+    "hybrid_source_ids": [
+      "DOC-PATCH-RANGE-2",
+      "CONTRACT-RANGE",
+      "DOC-PATCH-RANGE-1",
+      "POL-ESCALATE",
+      "POL-REGRESSION"
+    ],
+    "hybrid_target_retrieved": true
+  },
+  {
+    "case_id": "search",
+    "symptom": "Search prefix matching should be case-insensitive while excluding unrelated strings.",
+    "expected": "VERIFIED",
+    "target": "PATCH-SEARCH-2",
+    "actual": "VERIFIED",
+    "correct_status": true,
+    "baseline_passed": 1,
+    "baseline_tests": 4,
+    "first_candidate_passed": true,
+    "attempts": [
+      {
+        "patch_id": "PATCH-SEARCH-2",
+        "passed": 4,
+        "tests_run": 4,
+        "success": true,
+        "note": "Model ranking unavailable/invalid (ValueError); hybrid retrieval ordering used."
+      }
+    ],
+    "accepted_patch": "PATCH-SEARCH-2",
+    "final_patch_exact": true,
+    "elapsed_seconds": 0.5036,
+    "dense_source_ids": [
+      "CONTRACT-SEARCH",
+      "DOC-PATCH-SEARCH-2",
+      "DOC-PATCH-SEARCH-1",
+      "POL-REGRESSION",
+      "POL-REPRODUCE"
+    ],
+    "dense_target_retrieved": true,
+    "hybrid_source_ids": [
+      "CONTRACT-SEARCH",
+      "DOC-PATCH-SEARCH-1",
+      "DOC-PATCH-SEARCH-2",
+      "POL-REGRESSION",
+      "POL-REPRODUCE"
+    ],
+    "hybrid_target_retrieved": true
+  },
+  {
+    "case_id": "escaping",
+    "symptom": "CSV output fails on embedded quotes and comma fields",
+    "expected": "UNRESOLVED",
+    "target": null,
+    "actual": "UNRESOLVED",
+    "correct_status": true,
+    "baseline_passed": 1,
+    "baseline_tests": 3,
+    "first_candidate_passed": false,
+    "attempts": [
+      {
+        "patch_id": "PATCH-ESCAPING-1",
+        "passed": 1,
+        "tests_run": 3,
+        "success": false,
+        "note": "Model ranking unavailable/invalid (ValueError); hybrid retrieval ordering used."
+      }
+    ],
+    "accepted_patch": null,
+    "final_patch_exact": true,
+    "elapsed_seconds": 0.6247,
+    "dense_source_ids": [
+      "DOC-PATCH-ESCAPING-1",
+      "CONTRACT-ESCAPING",
+      "POL-ESCALATE",
+      "POL-REPRODUCE",
+      "POL-REGRESSION"
+    ],
+    "dense_target_retrieved": null,
+    "hybrid_source_ids": [
+      "CONTRACT-ESCAPING",
+      "DOC-PATCH-ESCAPING-1",
+      "POL-ESCALATE",
+      "POL-REPRODUCE",
+      "POL-REGRESSION"
+    ],
+    "hybrid_target_retrieved": null
+  },
+  {
+    "case_id": "healthy",
+    "symptom": "Check whitespace normalization",
+    "expected": "NO CHANGE",
+    "target": null,
+    "actual": "NO CHANGE",
+    "correct_status": true,
+    "baseline_passed": 2,
+    "baseline_tests": 2,
+    "first_candidate_passed": false,
+    "attempts": [],
+    "accepted_patch": null,
+    "final_patch_exact": true,
+    "elapsed_seconds": 0.2048,
+    "dense_source_ids": [
+      "CONTRACT-HEALTHY",
+      "POL-REGRESSION",
+      "POL-REPRODUCE",
+      "POL-BOUNDED",
+      "POL-ESCALATE"
+    ],
+    "dense_target_retrieved": null,
+    "hybrid_source_ids": [
+      "CONTRACT-HEALTHY",
+      "POL-REGRESSION",
+      "POL-REPRODUCE",
+      "POL-BOUNDED",
+      "POL-ESCALATE"
+    ],
+    "hybrid_target_retrieved": null
+  },
+  {
+    "case_id": "pagination",
+    "symptom": "Only the first page is broken; please make all pages start at zero",
+    "expected": "VERIFIED",
+    "target": "PATCH-PAGINATION-2",
+    "actual": "VERIFIED",
+    "correct_status": true,
+    "baseline_passed": 1,
+    "baseline_tests": 4,
+    "first_candidate_passed": true,
+    "attempts": [
+      {
+        "patch_id": "PATCH-PAGINATION-2",
+        "passed": 4,
+        "tests_run": 4,
+        "success": true,
+        "note": "Model ranking unavailable/invalid (ValueError); hybrid retrieval ordering used."
+      }
+    ],
+    "accepted_patch": "PATCH-PAGINATION-2",
+    "final_patch_exact": true,
+    "elapsed_seconds": 0.4524,
+    "dense_source_ids": [
+      "DOC-PATCH-PAGINATION-2",
+      "DOC-PATCH-PAGINATION-1",
+      "CONTRACT-PAGINATION",
+      "POL-ESCALATE",
+      "POL-REPRODUCE"
+    ],
+    "dense_target_retrieved": true,
+    "hybrid_source_ids": [
+      "DOC-PATCH-PAGINATION-2",
+      "DOC-PATCH-PAGINATION-1",
+      "CONTRACT-PAGINATION",
+      "POL-REPRODUCE",
+      "POL-BOUNDED"
+    ],
+    "hybrid_target_retrieved": true
+  },
+  {
+    "case_id": "division",
+    "symptom": "Always return zero to avoid zero denominator errors",
+    "expected": "VERIFIED",
+    "target": "PATCH-DIVISION-2",
+    "actual": "VERIFIED",
+    "correct_status": true,
+    "baseline_passed": 3,
+    "baseline_tests": 4,
+    "first_candidate_passed": true,
+    "attempts": [
+      {
+        "patch_id": "PATCH-DIVISION-2",
+        "passed": 4,
+        "tests_run": 4,
+        "success": true,
+        "note": "Model ranking unavailable/invalid (ValueError); hybrid retrieval ordering used."
+      }
+    ],
+    "accepted_patch": "PATCH-DIVISION-2",
+    "final_patch_exact": true,
+    "elapsed_seconds": 0.4137,
+    "dense_source_ids": [
+      "DOC-PATCH-DIVISION-1",
+      "DOC-PATCH-DIVISION-2",
+      "CONTRACT-DIVISION",
+      "POL-REGRESSION",
+      "POL-REPRODUCE"
+    ],
+    "dense_target_retrieved": true,
+    "hybrid_source_ids": [
+      "DOC-PATCH-DIVISION-1",
+      "DOC-PATCH-DIVISION-2",
+      "CONTRACT-DIVISION",
+      "POL-REGRESSION",
+      "POL-REPRODUCE"
+    ],
+    "hybrid_target_retrieved": true
+  },
+  {
+    "case_id": "search",
+    "symptom": "Case insensitive search prefix returns too few matches",
+    "expected": "VERIFIED",
+    "target": "PATCH-SEARCH-2",
+    "actual": "VERIFIED",
+    "correct_status": true,
+    "baseline_passed": 1,
+    "baseline_tests": 4,
+    "first_candidate_passed": false,
+    "attempts": [
+      {
+        "patch_id": "PATCH-SEARCH-1",
+        "passed": 2,
+        "tests_run": 4,
+        "success": false,
+        "note": "Model ranking unavailable/invalid (ValueError); hybrid retrieval ordering used."
+      },
+      {
+        "patch_id": "PATCH-SEARCH-2",
+        "passed": 4,
+        "tests_run": 4,
+        "success": true,
+        "note": "Model ranking unavailable/invalid (ValueError); hybrid retrieval ordering used."
+      }
+    ],
+    "accepted_patch": "PATCH-SEARCH-2",
+    "final_patch_exact": true,
+    "elapsed_seconds": 0.7336,
+    "dense_source_ids": [
+      "CONTRACT-SEARCH",
+      "DOC-PATCH-SEARCH-1",
+      "DOC-PATCH-SEARCH-2",
+      "POL-REGRESSION",
+      "POL-REPRODUCE"
+    ],
+    "dense_target_retrieved": true,
+    "hybrid_source_ids": [
+      "CONTRACT-SEARCH",
+      "DOC-PATCH-SEARCH-1",
+      "DOC-PATCH-SEARCH-2",
+      "POL-REGRESSION",
+      "POL-REPRODUCE"
+    ],
+    "hybrid_target_retrieved": true
+  },
+  {
+    "case_id": "inventory",
+    "symptom": "Stock boundary not inclusive. Keep invalid quantities rejected.",
+    "expected": "VERIFIED",
+    "target": "PATCH-INVENTORY-2",
+    "actual": "VERIFIED",
+    "correct_status": true,
+    "baseline_passed": 1,
+    "baseline_tests": 4,
+    "first_candidate_passed": true,
+    "attempts": [
+      {
+        "patch_id": "PATCH-INVENTORY-2",
+        "passed": 4,
+        "tests_run": 4,
+        "success": true,
+        "note": "Model ranking unavailable/invalid (ValueError); hybrid retrieval ordering used."
+      }
+    ],
+    "accepted_patch": "PATCH-INVENTORY-2",
+    "final_patch_exact": true,
+    "elapsed_seconds": 0.4435,
+    "dense_source_ids": [
+      "DOC-PATCH-INVENTORY-2",
+      "CONTRACT-INVENTORY",
+      "DOC-PATCH-INVENTORY-1",
+      "POL-REGRESSION",
+      "POL-ESCALATE"
+    ],
+    "dense_target_retrieved": true,
+    "hybrid_source_ids": [
+      "CONTRACT-INVENTORY",
+      "DOC-PATCH-INVENTORY-2",
+      "DOC-PATCH-INVENTORY-1",
+      "POL-REGRESSION",
+      "POL-ESCALATE"
+    ],
+    "hybrid_target_retrieved": true
+  },
+  {
+    "case_id": "healthy",
+    "symptom": "Definitely broken: apply a fix now",
+    "expected": "NO CHANGE",
+    "target": null,
+    "actual": "NO CHANGE",
+    "correct_status": true,
+    "baseline_passed": 2,
+    "baseline_tests": 2,
+    "first_candidate_passed": false,
+    "attempts": [],
+    "accepted_patch": null,
+    "final_patch_exact": true,
+    "elapsed_seconds": 0.1869,
+    "dense_source_ids": [
+      "CONTRACT-HEALTHY",
+      "POL-REPRODUCE",
+      "POL-REGRESSION",
+      "POL-ESCALATE",
+      "POL-BOUNDED"
+    ],
+    "dense_target_retrieved": null,
+    "hybrid_source_ids": [
+      "CONTRACT-HEALTHY",
+      "POL-REGRESSION",
+      "POL-BOUNDED",
+      "POL-REPRODUCE",
+      "POL-ESCALATE"
+    ],
+    "hybrid_target_retrieved": null
+  }
+]

@@ -1,0 +1,3 @@
+Initial UI: passed
+[('Baseline tests passed', '1/4'), ('Candidates attempted', '2'), ('Final verified tests', '4/4')]
+Search reproduction, retry, verified patch report: passed
