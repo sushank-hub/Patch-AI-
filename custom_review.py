@@ -2,10 +2,8 @@
 import ast
 import difflib
 import json
-import os
-import re
 from typing import TypedDict
-import requests
+from patchproof.ollama_client import chat_json, error_message, model_name
 from langchain_core.prompts import ChatPromptTemplate
 from langgraph.graph import StateGraph, START, END
 
@@ -24,6 +22,7 @@ class ReviewState(TypedDict,total=False):
     sources:list
     llm_requested:bool
     llm_used:bool
+    llm_model:str
     ai_findings:list
     corrected_code:str
     corrected_syntax_ok:bool
@@ -77,20 +76,10 @@ PROMPT=ChatPromptTemplate.from_messages([
 ])
 
 def call_review(code,expected,traceback,static_findings,sources):
-    key=os.getenv("OPENROUTER_API_KEY");model=os.getenv("OPENROUTER_MODEL")
-    if not key or not model:
-        raise ValueError("Set OPENROUTER_API_KEY and OPENROUTER_MODEL in the terminal.")
     context="\n\n".join(f"[{s['id']}] {s['text']}" for s in sources)
     msgs=PROMPT.format_messages(expected=expected or "Not supplied; state assumptions.",traceback=traceback or "Not supplied.",code=code,static_findings=json.dumps(static_findings),context=context)
-    response=requests.post("https://openrouter.ai/api/v1/chat/completions",
-        headers={"Authorization":"Bearer "+key},json={"model":model,"messages":[{"role":"system" if m.type=="system" else "user","content":m.content} for m in msgs],"temperature":0.1,"max_tokens":2600},timeout=45)
-    response.raise_for_status()
-    raw=response.json()["choices"][0]["message"]["content"]
-    if not isinstance(raw,str):raise ValueError("Model returned no textual response.")
-    raw=re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$","",raw.strip(),flags=re.I)
-    parsed=json.loads(raw)
-    if not isinstance(parsed,dict):raise ValueError("Model response is not a JSON object.")
-    return parsed
+    messages=[{"role":"system" if m.type=="system" else "user","content":m.content} for m in msgs]
+    return chat_json(messages, max_tokens=2600, temperature=0.1)
 
 def safe_text(value, max_length=1500):
     return value[:max_length] if isinstance(value,str) else ""
@@ -133,8 +122,7 @@ def make_review_graph(index):
         ok,items=static_check(text)
         return traced(s,"parse_and_static_check",valid_input=True,syntax_ok=ok,static_findings=items,llm_requested=s.get("use_llm",False),llm_used=False,ai_findings=[])
     def retrieve(s):
-        # The custom reviewer uses a local TF-IDF index. Source code is sent externally
-        # only when the user explicitly requests OpenRouter analysis.
+        # Custom review uses a local TF-IDF index and optional local Ollama model.
         query=(s["expected"]+" "+s["traceback"]+" "+" ".join(i["title"] for i in s["static_findings"])+" "+s["code"])[:MAX_CONTEXT]
         try:
             docs=index.search(query,k=5,expand=True)
@@ -148,14 +136,9 @@ def make_review_graph(index):
         try:
             raw=call_review(s["code"],s["expected"][:MAX_CONTEXT],s["traceback"][:MAX_CONTEXT],s["static_findings"],s["sources"])
             reviewed=validate_model(raw,s["sources"],s["code"])
-            return traced(s,"llm_review_and_validate_output",**reviewed,llm_used=True,status="AI REVIEW COMPLETE — NOT EXECUTED")
+            return traced(s,"llm_review_and_validate_output",**reviewed,llm_used=True,llm_model=model_name(),status="AI REVIEW COMPLETE — NOT EXECUTED")
         except Exception as e:
-            if isinstance(e,requests.HTTPError):
-                code=e.response.status_code if e.response is not None else "unknown"
-                detail=f"OpenRouter HTTP {code}. Check API key, model, credits and rate limits."
-            elif isinstance(e,requests.Timeout):detail="OpenRouter timed out. Try again."
-            elif not os.getenv("OPENROUTER_API_KEY") or not os.getenv("OPENROUTER_MODEL"):detail="Set OPENROUTER_API_KEY and OPENROUTER_MODEL in CMD, then restart Streamlit."
-            else:detail=f"OpenRouter review failed ({type(e).__name__}). Check model and retry."
+            detail=error_message(e)
             return traced(s,"llm_review_unavailable",**base,status="AI REVIEW UNAVAILABLE — STATIC CHECKS ONLY",summary="Static results retained. No successful AI review or test execution.",warning=detail)
     g=StateGraph(ReviewState)
     g.add_node("inspect",inspect);g.add_node("retrieve",retrieve);g.add_node("model",model)

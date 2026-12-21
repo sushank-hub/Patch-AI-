@@ -1,7 +1,7 @@
 """LangGraph repair loop backed by actual unit test evidence."""
-import json,os,re
+import json
 from typing import TypedDict
-import requests
+from patchproof.ollama_client import chat_json, model_name, error_message
 from langchain_core.prompts import ChatPromptTemplate
 from langgraph.graph import StateGraph,START,END
 PROMPT=ChatPromptTemplate.from_messages([
@@ -22,12 +22,8 @@ class State(TypedDict,total=False):
  report:str
  sources:list
 def rank_live(evidence,candidates):
- key=os.getenv("OPENROUTER_API_KEY");model=os.getenv("OPENROUTER_MODEL")
- if not key or not model: raise ValueError("Set both OpenRouter variables")
  messages=[{"role":"system" if m.type=="system" else "user","content":m.content} for m in PROMPT.format_messages(evidence=evidence,candidates=json.dumps(candidates))]
- r=requests.post("https://openrouter.ai/api/v1/chat/completions",headers={"Authorization":"Bearer "+key},json={"model":model,"messages":messages,"temperature":0,"max_tokens":80},timeout=20)
- r.raise_for_status()
- return json.loads(re.sub(r"^\s*```(?:json)?|\s*```\s*$","",r.json()["choices"][0]["message"]["content"]).strip())["patch_id"]
+ return chat_json(messages, max_tokens=128, temperature=0)["patch_id"]
 
 def make_graph(index,tools,use_llm=False,max_attempts=3):
  reproduce,execute=tools.tools()
@@ -54,8 +50,8 @@ def make_graph(index,tools,use_llm=False,max_attempts=3):
    try:
     chosen=rank_live(query,[{"patch_id":cid,"note":next(d.page_content for d in docs if d.metadata.get("patch_id")==cid)} for cid in ids])
     if chosen not in ids:raise ValueError("Unrecognized patch ID")
-    ids=[chosen]+[i for i in ids if i!=chosen];note="OpenRouter ranked allowlisted candidates."
-   except Exception as e:note=f"Model ranking unavailable/invalid ({type(e).__name__}); hybrid retrieval ordering used."
+    ids=[chosen]+[i for i in ids if i!=chosen];note=f"Ollama ({model_name()}) ranked allowlisted candidates."
+   except Exception as e:note=f"Model ranking unavailable/invalid: {error_message(e)} hybrid retrieval ordering used."
   return traced(s,"retrieve_and_rank_candidates",candidate_ids=ids,ranking_note=note,ranked=[{"id":d.metadata["id"],"text":d.page_content} for d in docs])
  def after_retrieve(s):return "execute" if s["candidate_ids"] and len(s["attempts"])<max_attempts else "escalate"
  def attempt(s):

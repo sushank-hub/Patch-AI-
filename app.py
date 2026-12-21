@@ -5,14 +5,16 @@ from patchproof.retrieval import Index
 from patchproof.tools import RepairTools
 from patchproof.workflow import make_graph
 from patchproof.custom_review import make_review_graph
+from patchproof.ollama_client import model_name
 ROOT=Path(__file__).parent
 st.set_page_config(page_title="PatchProof AI",page_icon="🛠️",layout="wide")
 st.title("PatchProof AI")
 st.caption("RAG-driven bug investigation • Real regression tests • Verified patch proposals")
 st.info("Bundled fixtures support verified test execution. Custom Python code is analyzed as text and is never executed or automatically modified.")
 with st.sidebar:
- embed=st.selectbox("Embedding backend",["tfidf","semantic","openrouter"])
- llm=st.checkbox("Use OpenRouter to rank reviewed patches",help="Optional. Only allowlisted candidate IDs can be selected. Sends synthetic bug and candidate text to provider.")
+ embed=st.selectbox("Embedding backend",["tfidf","semantic"])
+ st.caption("Local LLM: "+model_name())
+ llm=st.checkbox("Use local Ollama to rank reviewed patches",value=True,key="ollama_rank",help="Only allowlisted candidate IDs can be selected.")
  max_attempts=st.slider("Maximum candidate attempts",1,3,3)
 @st.cache_resource
 def init(embed):return Index(ROOT/"data/knowledge.json",embed),RepairTools(ROOT)
@@ -59,15 +61,17 @@ with custom:
  code=st.text_area("Python code",value="def average(total, count):\n    return total / count",height=240,key="custom_code")
  expected=st.text_area("Expected behavior",value="Return zero when count is zero; otherwise return the average.",height=90,key="custom_expected")
  traceback=st.text_area("Optional error or traceback",placeholder="ZeroDivisionError: division by zero",height=90,key="custom_traceback")
- allow_ai=st.checkbox("Use OpenRouter AI to review this code (sends code, behavior and retrieved notes to the selected provider)",value=False,key="custom_ai")
- st.caption("Do not paste API keys, credentials, personal information or confidential source code. Local static checks do not send submitted code to a provider.")
+ allow_ai=st.checkbox("Use local Ollama to review this code",value=True,key="custom_ollama_ai")
+ st.caption("Configured local model: "+model_name()+" · Code is sent only to the local Ollama endpoint. Do not paste API keys or credentials.")
+ st.write("Current LLM checkbox status:",allow_ai)
  @st.cache_resource
  def local_custom_index():return Index(ROOT/"data/knowledge.json","tfidf")
  if st.button("Analyze custom code",type="primary"):
-  with st.spinner("Inspecting code and retrieving relevant knowledge…"):
+  with st.spinner("Inspecting code and retrieving relevant knowledge; local Ollama may take a few minutes…"):
    st.session_state["custom_result"]=make_review_graph(local_custom_index()).invoke({"code":code,"expected":expected,"traceback":traceback,"use_llm":allow_ai,"trace":[]})
  review=st.session_state.get("custom_result")
  if review:
+  if review.get("llm_requested")!=allow_ai:st.info("The result below is from your previous analysis. Click Analyze custom code again to use the current checkbox setting.")
   st.subheader(review["status"])
   if review.get("warning"):st.warning(review["warning"])
   if review.get("valid_input"):
@@ -80,6 +84,7 @@ with custom:
     with st.expander(f"Line {f['line']} · {f['severity']} · {f['title']}"):
      st.write(f["explanation"]);st.write("Suggestion: "+f["suggestion"])
    if review.get("llm_used"):
+    st.caption("Model: "+review.get("llm_model",model_name()))
     st.subheader("AI-identified bugs and potential issues")
     if not review["ai_findings"]:st.info("The model reported no findings. Verify behavior with tests.")
     for f in review["ai_findings"]:
